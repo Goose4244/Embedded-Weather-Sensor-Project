@@ -1,10 +1,9 @@
-import type { Reading } from '../types'
-import { toFahrenheit } from '../utils'
+import type {ReadingWithF} from '../types'
 import styles from './ReadingsTable.module.css'
 
 
 type ReadingsTableProps = {
-    readings: Reading[]
+    readings: ReadingWithF[]
 }
 
 function ReadingsTable({ readings }: ReadingsTableProps) {
@@ -16,8 +15,8 @@ function ReadingsTable({ readings }: ReadingsTableProps) {
                 <tr>
                   <th className={styles.num}>Reading ID</th>
                   <th className={styles.num}>Device ID</th>
-                  <th className={styles.num}>Temperature (°C)</th>
                   <th className={styles.num}>Temperature (°F)</th>
+                  <th className={styles.num}>Temperature (°C)</th>
                   <th className={styles.num}>Humidity (%)</th>
                   <th className={styles.num}>Pressure (hPa)</th>
                   <th className={styles.num}>Recorded At</th>
@@ -29,8 +28,8 @@ function ReadingsTable({ readings }: ReadingsTableProps) {
                     <tr key={reading.reading_id}>
                       <td className={styles.num}>{reading.reading_id}</td>
                       <td className={styles.num}>{reading.device_id}</td>
+                      <td className={styles.num}>{reading.temp_f.toFixed(2)}</td>
                       <td className={styles.num}>{reading.temp_c.toFixed(2)}</td>
-                      <td className={styles.num}>{toFahrenheit(reading.temp_c).toFixed(2)}</td>
                       <td className={styles.num}>{reading.humidity_pct.toFixed(2)}</td>
                       <td className={styles.num}>{reading.pressure_hpa.toFixed(2)}</td>
                       <td className={styles.num}>{new Date(reading.recorded_at).toLocaleString()}</td>

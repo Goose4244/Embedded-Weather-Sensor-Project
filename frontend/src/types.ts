@@ -6,3 +6,5 @@ export type Reading = {
     pressure_hpa: number;
     recorded_at: string;
 }
+
+export type ReadingWithF = Reading & { temp_f: number }
