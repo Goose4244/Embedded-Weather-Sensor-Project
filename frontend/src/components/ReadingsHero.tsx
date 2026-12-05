@@ -1,9 +1,9 @@
-import type {ReadingWithF} from '../types'
+import type {Reading} from '../types'
 import styles from './ReadingsHero.module.css'
 
 
 type ReadingsHeroProp = {
-    reading: ReadingWithF | undefined
+    reading: Reading | null
 }
 
 function ReadingsHero ({ reading }: ReadingsHeroProp) {

@@ -1,13 +1,25 @@
 import {useState} from 'react'
 import {ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid} from 'recharts'
-import type {ReadingWithF} from '../types'
+import type {ReadingsSummary} from '../types'
 import styles from './ReadingsChart.module.css'
 
 type ReadingsChartProps = {
-    readings: ReadingWithF[]
+    readingsSummaries: ReadingsSummary[]
+    rangeHours: number
+    onRangeChange: (hours: number) => void
 }
 
-function ReadingsChart({ readings }: ReadingsChartProps) {
+const rangeOptions = [
+  { label: 'Hour', hours: 1 },
+  { label: '6 Hours', hours: 6 },
+  { label: '24 Hours', hours: 24 },
+  { label: '7 Days', hours: 168 },
+  { label: '30 Days', hours: 720 }
+]
+
+function ReadingsChart({ readingsSummaries, rangeHours, onRangeChange }: ReadingsChartProps) {
+
+    const selectedIndex = rangeOptions.findIndex(option => option.hours === rangeHours)
 
     const [chartDataKey, setChartDataKey] = useState<'temp_f' | 'temp_c' | 'humidity_pct' | 'pressure_hpa'>("temp_f")
 
@@ -17,8 +29,28 @@ function ReadingsChart({ readings }: ReadingsChartProps) {
         humidity_pct: { name: 'Humidity', unit: '%' },
         pressure_hpa: { name: 'Pressure', unit: ' hPa' },
     }
-    
-    const oldToNewReadings = readings.toReversed()
+
+    const formatXAxisForTimeRange = (timestamp: string) => {
+      const date = new Date(timestamp)
+
+      if (rangeHours <= 6) {
+          return date.toLocaleTimeString([], {
+              hour: 'numeric',
+              minute: '2-digit'
+          })
+      }
+
+      if (rangeHours <= 24) {
+          return date.toLocaleTimeString([], {
+              hour: 'numeric'
+          })
+      }
+
+      return date.toLocaleDateString([], {
+          month: 'short',
+          day: 'numeric'
+      })
+    }
 
     return (
             <section className={`card ${styles.chart}`}>
@@ -35,16 +67,53 @@ function ReadingsChart({ readings }: ReadingsChartProps) {
               </div>
     
               <div className={styles.chartBox}>
-                {readings.length === 0 ? <p>No readings yet</p>
+                {readingsSummaries.length === 0 ? <p>No readings yet</p>
                 : <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={oldToNewReadings}>
+                  <LineChart data={readingsSummaries}>
                     <CartesianGrid strokeDasharray="1 1"/>
-                    <XAxis dataKey="recorded_at" tickFormatter={(time) => new Date(time).toLocaleTimeString()}/>
+                    <XAxis dataKey="bucket_start" tickFormatter={formatXAxisForTimeRange}/>
                     <YAxis domain={['auto', 'auto']} unit={chartLabels[chartDataKey].unit ? chartLabels[chartDataKey].unit : undefined} />
-                    <Tooltip/>
+                    <Tooltip
+                      labelFormatter={(label) => {
+                          if (typeof label !== 'string' && typeof label !== 'number') {
+                              return ''
+                          }
+
+                          return new Date(label).toLocaleString([], {
+                              month: 'short',
+                              day: 'numeric',
+                              hour: 'numeric',
+                              minute: '2-digit'
+                          })
+                      }}
+                    />
                     <Line type="monotone" dataKey={chartDataKey} name={chartLabels[chartDataKey].name} stroke="#8884d8" dot={false} />
                   </LineChart>
                 </ResponsiveContainer>}   
+              </div>
+
+              <div className={styles.dateSelector}>
+                <p>Time Range: Last {rangeOptions[selectedIndex]?.label}</p>
+
+                  <input
+                    type="range"
+                    min={0}
+                    max={rangeOptions.length - 1}
+                    value={selectedIndex}
+                    step={1}
+                    onChange={(e) => {
+                      const rangeOptionsIndex = Number(e.target.value)
+                      onRangeChange(rangeOptions[rangeOptionsIndex].hours)
+                    }}
+                  />
+
+                   <div className={styles.sliderLabels}>
+                    {rangeOptions.map(option => (
+                      <span key={option.hours}>
+                        {option.label}
+                      </span>
+                    ))}
+                  </div>
               </div>
             </section>
     )

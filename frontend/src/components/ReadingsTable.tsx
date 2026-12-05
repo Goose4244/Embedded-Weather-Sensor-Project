@@ -1,9 +1,9 @@
-import type {ReadingWithF} from '../types'
+import type {Reading} from '../types'
 import styles from './ReadingsTable.module.css'
 
 
 type ReadingsTableProps = {
-    readings: ReadingWithF[]
+    readings: Reading[]
 }
 
 function ReadingsTable({ readings }: ReadingsTableProps) {

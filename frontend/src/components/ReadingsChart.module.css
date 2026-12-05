@@ -34,3 +34,35 @@
 .chartBox {
   height: clamp(220px, 40vw, 360px);
 }
+
+.dateSelector {
+  margin-top: 25px;
+  padding: 15px 20px;
+  border-radius: 12px;
+  background: #f4f6f8;
+}
+
+.dateSelector p {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.dateSelector input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+  accent-color: #3498db;
+}
+
+.sliderLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  gap: 5px;
+}
+
+.sliderLabels span {
+  font-size: 0.75rem;
+  color: #666;
+  text-align: center;
+}
