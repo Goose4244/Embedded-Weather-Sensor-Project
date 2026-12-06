@@ -1,6 +1,7 @@
 #include <Adafruit_BME280.h>
 #include <HTTPClient.h>
 #include <WiFi.h>
+#include "secrets.h"
 
 #define GPIO_IN (*(volatile uint32_t *)0x3F40403C)
 #define GPIO_OUT_W1TS (*(volatile uint32_t *)0x3F404008)
@@ -8,7 +9,7 @@
 #define GPIO_OUT (*(volatile uint32_t *)0x3F404004)
 
 #define WIFI_SSID "HMH_Guest"
-#define API_URL "http://10.80.17.62:8000/readings/"
+#define API_URL "http://10.80.26.82:8000/readings/"
 
 Adafruit_BME280 bme;
 

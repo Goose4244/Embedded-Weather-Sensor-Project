@@ -1,12 +1,12 @@
 import type {Reading} from '../types'
 import styles from './ReadingsHero.module.css'
 
-
 type ReadingsHeroProp = {
     reading: Reading | null
+    status: 'online' | 'stale' | 'offline'
 }
 
-function ReadingsHero ({ reading }: ReadingsHeroProp) {
+function ReadingsHero ({ reading, status }: ReadingsHeroProp) {
     return (
         <section className={styles.hero}>
           {reading ?
@@ -30,7 +30,7 @@ function ReadingsHero ({ reading }: ReadingsHeroProp) {
 
             <div>
               <dt>Sensor Status</dt>
-              <dd>Online</dd>
+              <dd className={styles.status}>{status}</dd>
             </div>
           </dl>
           </>

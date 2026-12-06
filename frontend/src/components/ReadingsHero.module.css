@@ -52,3 +52,7 @@
 .stats [data-status="offline"] {
   color: #fecaca;
 }
+
+.status {
+  text-transform: capitalize;
+}

@@ -1,14 +1,10 @@
 import {useState, useEffect} from 'react'
 import type {Reading, ReadingsSummary} from './types'
+import {getReadings, getSummaryReadings} from './api'
+import {getSensorStatus} from './utils'
 import ReadingsHero from './components/ReadingsHero'
 import ReadingsChart from './components/ReadingsChart'
 import ReadingsTable from './components/ReadingsTable'
-
-type ReadingsQuery = {
-  bucketTimeFrame?: 'minute' | 'hour' | 'day'
-  limit?: number
-  since?: Date
-  }
 
 function App() {
 
@@ -16,32 +12,9 @@ function App() {
   const [latestChartReadings, setChartReadings] = useState<ReadingsSummary[]>([])
   const [latestTableReadings, setTableReadings] = useState<Reading[]>([])
 
+  const [now, setNow] = useState(Date.now())
+
   const [chartRangeHours, setChartRangeHours] = useState(24)
-
-  const lastUpdatedFromFeather = latestHeroReading ? new Date(latestHeroReading.recorded_at).toLocaleString() : null
-
-
-
-  const getReadings = async ({ limit, since }: ReadingsQuery, device_id?: number): Promise<Reading[]> => {
-
-    const params = new URLSearchParams()
-      if (limit !== undefined) params.set('limit', String(limit))
-      if (since !== undefined) params.set('since', since.toISOString())
-
-    const apiResponse = await fetch(`http://127.0.0.1:8000/readings/?${params}`)
-    const apiReadings: Reading[] = await apiResponse.json()
-    return apiReadings
-  }
-
-  const getSummaryReadings = async ({ bucketTimeFrame='hour', since }: ReadingsQuery, device_id?: number): Promise<ReadingsSummary[]> => {
-    const params = new URLSearchParams()
-      if (since !== undefined) params.set('since', since.toISOString())
-      if (bucketTimeFrame !== undefined) params.set('bucket_time_frame', bucketTimeFrame)
-
-    const apiResponse = await fetch(`http://127.0.0.1:8000/readings/summary/?${params}`)
-    const apiReadings: ReadingsSummary[] = await apiResponse.json()
-    return apiReadings
-  }
 
   const refreshHeroReadings = async () => {
     const readings = await getReadings({ limit: 1 })
@@ -58,6 +31,12 @@ function App() {
     const readings = await getReadings({ limit: 100 })
     setTableReadings(readings)
   }
+
+  useEffect(() => {
+    const intervalID = setInterval(() => setNow(Date.now()), 30000)
+
+    return () => clearInterval(intervalID)
+  }, [])
 
   useEffect(() => {
     refreshHeroReadings()
@@ -80,16 +59,21 @@ function App() {
     return () => clearInterval(intervalID)
   }, [])
 
+  const lastUpdatedFromFeather = latestHeroReading ? new Date(latestHeroReading.recorded_at).toLocaleString() : 'No readings yet'
+  const heroStatus = latestHeroReading ? getSensorStatus(latestHeroReading.recorded_at, now) : 'offline'
+
   return (
     <>
       <header className="header">
         <h1>Embedded Weather Sensor Dashboard</h1>
-        <p className="live">Last updated: {lastUpdatedFromFeather? lastUpdatedFromFeather : null}</p>
+        <p className={`status ${heroStatus}`}>Last updated: {lastUpdatedFromFeather}</p>
       </header>
 
       <main className="page">
-        <ReadingsHero reading={latestHeroReading}/>
-        <ReadingsChart 
+        <ReadingsHero
+          reading={latestHeroReading}
+          status={heroStatus}/>
+        <ReadingsChart
           readingsSummaries={latestChartReadings}
           rangeHours={chartRangeHours}
           onRangeChange={setChartRangeHours}/>
