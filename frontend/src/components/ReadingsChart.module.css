@@ -33,13 +33,15 @@
 
 .chartBox {
   height: clamp(220px, 40vw, 360px);
+  min-width: 0;
+  overflow: hidden;
 }
 
 .dateSelector {
   margin-top: 25px;
   padding: 15px 20px;
   border-radius: 12px;
-  background: #f4f6f8;
+  background: var(--bg-alt);
 }
 
 .dateSelector p {
@@ -51,7 +53,7 @@
 .dateSelector input[type="range"] {
   width: 100%;
   cursor: pointer;
-  accent-color: #3498db;
+  accent-color: var(--accent);
 }
 
 .sliderLabels {

@@ -8,9 +8,6 @@
 #define GPIO_OUT_W1TC (*(volatile uint32_t *)0x3F40400C)
 #define GPIO_OUT (*(volatile uint32_t *)0x3F404004)
 
-#define WIFI_SSID "HMH_Guest"
-#define API_URL "http://10.80.26.82:8000/readings/"
-
 Adafruit_BME280 bme;
 
 //true is not pressed, false is pressed

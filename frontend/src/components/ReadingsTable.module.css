@@ -1,5 +1,6 @@
 .tableWrap {
   overflow-x: auto;
+  scrollbar-color: var(--border) var(--surface);
 }
 
 .table {

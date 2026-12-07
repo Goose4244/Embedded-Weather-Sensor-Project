@@ -65,15 +65,32 @@ function ReadingsChart({ readingsSummaries, rangeHours, onRangeChange }: Reading
                   <button type="button" onClick={() => setChartDataKey("pressure_hpa")} aria-pressed={chartDataKey === 'pressure_hpa'}>Pressure</button>
                 </div>
               </div>
-    
+
               <div className={styles.chartBox}>
                 {readingsSummaries.length === 0 ? <p>No readings yet</p>
                 : <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={readingsSummaries}>
-                    <CartesianGrid strokeDasharray="1 1"/>
-                    <XAxis dataKey="bucket_start" tickFormatter={formatXAxisForTimeRange}/>
-                    <YAxis domain={['auto', 'auto']} unit={chartLabels[chartDataKey].unit ? chartLabels[chartDataKey].unit : undefined} />
+                  <LineChart data={readingsSummaries} margin={{ top: 10, right: 16, bottom: 4, left: 4 }}>
+                    <CartesianGrid strokeDasharray="1 1" stroke="var(--border)"/>
+                    <XAxis
+                      dataKey="bucket_start"
+                      tickFormatter={formatXAxisForTimeRange}
+                      tick={{ fill: 'var(--text-muted)', fontSize: 12 }}
+                      stroke="var(--border)"
+                      tickMargin={8}
+                      minTickGap={32}
+                      padding={{ left: 8, right: 8 }}
+                    />
+                    <YAxis
+                      domain={['auto', 'auto']}
+                      unit={chartLabels[chartDataKey].unit ?? undefined}
+                      tickFormatter={(value: number) => value.toFixed(1)}
+                      tick={{ fill: 'var(--text-muted)', fontSize: 12 }}
+                      stroke="var(--border)"
+                      width={72}
+                    />
                     <Tooltip
+                      contentStyle={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, color: 'var(--text)' }}
+                      labelStyle={{ color: 'var(--text-muted)' }}
                       labelFormatter={(label) => {
                           if (typeof label !== 'string' && typeof label !== 'number') {
                               return ''
@@ -87,9 +104,9 @@ function ReadingsChart({ readingsSummaries, rangeHours, onRangeChange }: Reading
                           })
                       }}
                     />
-                    <Line type="monotone" dataKey={chartDataKey} name={chartLabels[chartDataKey].name} stroke="#8884d8" dot={false} />
+                    <Line type="monotone" dataKey={chartDataKey} name={chartLabels[chartDataKey].name} stroke="var(--accent)" strokeWidth={2} dot={false} />
                   </LineChart>
-                </ResponsiveContainer>}   
+                </ResponsiveContainer>}
               </div>
 
               <div className={styles.dateSelector}>
