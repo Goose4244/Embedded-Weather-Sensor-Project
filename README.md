@@ -155,7 +155,5 @@ The Feather uses a 2.4 GHz network, and it must be on the same network as the co
 
 - Deploy the API and database to the cloud, with HTTPS from the Feather
 - Device authentication with an API key header on `POST /readings/`
-- Automated tests with pytest and FastAPI's `TestClient` against a separate test database
-- Docker Compose for the API and database, and Alembic for schema migrations
-- GitHub Actions to type-check the frontend and run the tests on every push
-- Support for multiple sensors, and alerts when readings cross a threshold
+- Automated tests with pytest and FastAPI's `TestClient`, run on every push with GitHub Actions
+- Schema migrations with Alembic, ahead of adding user accounts
